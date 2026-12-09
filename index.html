@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Contact CO.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110e'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e0795c'%3ECO%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<style>
+  html, body { margin: 0; height: 100%; background: #14110e; color: #f1ebe3; font-family: Inter, system-ui, sans-serif; }
+  #gate { min-height: 100%; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
+  #gate form { width: 100%; max-width: 380px; padding: 34px 30px 28px; border-radius: 18px; background: #231e19; border: 1px solid #352e27; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
+  #gate h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; font-weight: 800; }
+  #gate h1 span { color: #e0795c; }
+  #gate p { margin: 8px 0 22px; color: #a99f93; font-size: .95rem; line-height: 1.5; }
+  #gate input[type=password] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #4a4037; background: #1b1713; color: inherit; font: inherit; font-size: 1rem; outline: none; }
+  #gate input[type=password]:focus { border-color: #e0795c; }
+  #gate label { display: flex; align-items: center; gap: 8px; margin: 12px 0 18px; font-size: .86rem; color: #a99f93; }
+  #gate button { width: 100%; padding: 11px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; color: #fff; background: linear-gradient(135deg, #b3482f, #8f2f1d); cursor: pointer; }
+  #gate button[disabled] { opacity: .6; cursor: progress; }
+  #gate .err { min-height: 1.3em; margin: 12px 0 0; color: #f0a08a; font-size: .86rem; }
+  #gate.hidden { display: none; }
+</style>
+</head>
+<body>
+<div id="gate" class="hidden">
+  <form autocomplete="on">
+    <h1><span>Contact</span> CO.</h1>
+    <p>This project page is private until publication. Enter the password to continue.</p>
+    <input type="text" name="username" value="contact-co" autocomplete="username" hidden>
+    <input type="password" id="pw" autocomplete="current-password" placeholder="Password" required autofocus>
+    <label><input type="checkbox" id="remember"> Remember on this device</label>
+    <button type="submit">Enter</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</div>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<script>
+(() => {
+  "use strict";
+  const META = {"v":1,"salt":"mRMmIJIuD1VHSGr7nSftEA==","iter":600000};
+  const SKEY = "co-site-key:" + META.salt;
+  const te = new TextEncoder();
+  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+  const b64 = (u) => btoa(String.fromCharCode(...u));
+  const gate = document.getElementById("gate"), err = document.getElementById("err");
+
+  async function deriveKey(pw) {
+    const base = await crypto.subtle.importKey("raw", te.encode(pw), "PBKDF2", false, ["deriveBits"]);
+    const master = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64(META.salt), iterations: META.iter }, base, 256);
+    const h = await crypto.subtle.importKey("raw", master, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    return new Uint8Array(await crypto.subtle.sign("HMAC", h, te.encode("enc")));
+  }
+  async function open(key, name) {
+    const r = await fetch("enc/" + name + ".bin");
+    if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), { net: true });
+    const buf = new Uint8Array(await r.arrayBuffer());
+    return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(0, 12), additionalData: te.encode(name) }, key, buf.subarray(12));
+  }
+  const katexReady = () => new Promise((res) => {
+    const t0 = Date.now();
+    (function poll() { if (window.renderMathInElement || Date.now() - t0 > 5000) res(); else setTimeout(poll, 50); })();
+  });
+
+  async function unlock(raw, store) {
+    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
+    const page = JSON.parse(new TextDecoder().decode(await open(key, "page")));
+    if (store) store.setItem(SKEY, b64(raw));
+    const cache = new Map();
+    window.CO_ASSET = (p, useCache) => {
+      const m = page.map[p];
+      if (!m) return Promise.resolve(p);
+      if (useCache && cache.has(p)) return cache.get(p);
+      const pr = open(key, m[0]).then((pt) => URL.createObjectURL(new Blob([pt], { type: m[1] })));
+      if (useCache) cache.set(p, pr);
+      return pr;
+    };
+    await katexReady();
+    document.title = page.title;
+    const st = document.createElement("style"); st.textContent = page.css; document.head.appendChild(st);
+    document.body.innerHTML = page.html;
+    for (const a of ["src", "href", "poster"]) {
+      document.querySelectorAll("[data-e" + a + "]").forEach((el) => {
+        window.CO_ASSET(el.getAttribute("data-e" + a), true).then((u) => el.setAttribute(a, u));
+      });
+    }
+    for (const code of page.js) { const s = document.createElement("script"); s.textContent = code; document.body.appendChild(s); }
+    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
+  }
+
+  function showGate(msg) { gate.classList.remove("hidden"); err.textContent = msg || ""; document.getElementById("pw").focus(); }
+  gate.querySelector("form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = gate.querySelector("button"); btn.disabled = true; err.textContent = "";
+    try {
+      const raw = await deriveKey(document.getElementById("pw").value);
+      await unlock(raw, document.getElementById("remember").checked ? localStorage : sessionStorage);
+    } catch (x) {
+      btn.disabled = false;
+      showGate(x && x.net ? "Couldn't load the page (" + x.message + ")." : "Incorrect password.");
+    }
+  });
+
+  const saved = sessionStorage.getItem(SKEY) || localStorage.getItem(SKEY);
+  if (saved) unlock(unb64(saved), null).catch(() => { sessionStorage.removeItem(SKEY); localStorage.removeItem(SKEY); showGate(); });
+  else showGate();
+})();
+</script>
+</body>
+</html>
