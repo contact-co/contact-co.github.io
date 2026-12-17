@@ -173,8 +173,9 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .act--tint { background: var(--cream); }
 .read { max-width: var(--maxread); margin-left: auto; margin-right: auto; }
 .wide { max-width: var(--maxwide); margin-left: auto; margin-right: auto; }
+/* Section titles keep the text column's left edge but run out to the wide column's right edge. */
 .act h2 {
-  margin: 0 0 26px; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.6rem); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800;
+  margin: 0 calc((min(var(--maxread), 100vw - 48px) - min(var(--maxwide), 100vw - 48px)) / 2) 26px 0; font-size: clamp(2rem, 1.5rem + 1.6vw, 2.6rem); line-height: 1.12; letter-spacing: -0.025em; font-weight: 800;
 }
 .act--light h2, .act--tint h2 { color: var(--brick); }
 .act h3.sub { margin: 72px 0 18px; font-size: 1.45rem; letter-spacing: -0.015em; font-weight: 700; }
