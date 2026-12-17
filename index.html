@@ -3,113 +3,549 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex, nofollow">
-<title>Contact CO.</title>
+<title>Contact CO. — Contact Compensates for Occlusion</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314110e'/%3E%3Ctext x='32' y='42' font-family='Helvetica,Arial' font-weight='700' font-size='28' text-anchor='middle' fill='%23e0795c'%3ECO%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
-<style>
-  html, body { margin: 0; height: 100%; background: #14110e; color: #f1ebe3; font-family: Inter, system-ui, sans-serif; }
-  #gate { min-height: 100%; display: grid; place-items: center; padding: 24px; box-sizing: border-box; }
-  #gate form { width: 100%; max-width: 380px; padding: 34px 30px 28px; border-radius: 18px; background: #231e19; border: 1px solid #352e27; box-shadow: 0 20px 60px rgba(0,0,0,.35); }
-  #gate h1 { margin: 0; font-size: 1.7rem; letter-spacing: -0.02em; font-weight: 800; }
-  #gate h1 span { color: #e0795c; }
-  #gate p { margin: 8px 0 22px; color: #a99f93; font-size: .95rem; line-height: 1.5; }
-  #gate input[type=password] { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid #4a4037; background: #1b1713; color: inherit; font: inherit; font-size: 1rem; outline: none; }
-  #gate input[type=password]:focus { border-color: #e0795c; }
-  #gate label { display: flex; align-items: center; gap: 8px; margin: 12px 0 18px; font-size: .86rem; color: #a99f93; }
-  #gate button { width: 100%; padding: 11px; border: 0; border-radius: 999px; font: inherit; font-weight: 600; color: #fff; background: linear-gradient(135deg, #b3482f, #8f2f1d); cursor: pointer; }
-  #gate button[disabled] { opacity: .6; cursor: progress; }
-  #gate .err { min-height: 1.3em; margin: 12px 0 0; color: #f0a08a; font-size: .86rem; }
-  #gate.hidden { display: none; }
-</style>
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div id="gate" class="hidden">
-  <form autocomplete="on">
-    <h1><span>Contact</span> CO.</h1>
-    <p>This project page is private until publication. Enter the password to continue.</p>
-    <input type="text" name="username" value="contact-co" autocomplete="username" hidden>
-    <input type="password" id="pw" autocomplete="current-password" placeholder="Password" required autofocus>
-    <label><input type="checkbox" id="remember"> Remember on this device</label>
-    <button type="submit">Enter</button>
-    <p class="err" id="err" role="alert"></p>
-  </form>
-</div>
+
+<!-- ============================================================ top bar + dot nav -->
+<header class="topbar" id="topbar">
+  <div class="topbar-progress" id="progress"></div>
+  <a class="topbar-brand" href="#top"><b>Contact</b> <b>C</b>ompensates for <b>O</b>cclusion</a>
+  <nav class="topbar-links">
+    <a href="#tldr">TL;DR</a>
+    <a href="#video">Video</a>
+    <a href="#results">Results</a>
+    <a href="#wuji">Real touch</a>
+    <a href="#method">Method</a>
+    <a href="#cite">BibTeX</a>
+  </nav>
+</header>
+
+<nav class="dots" id="dots" aria-label="Sections">
+  <a href="#tldr" data-label="TL;DR"></a>
+  <a href="#video" data-label="Video"></a>
+  <a href="#results" data-label="Results"></a>
+  <a href="#numbers" data-label="By the numbers"></a>
+  <a href="#wuji" data-label="Real touch"></a>
+  <a href="#method" data-label="Method"></a>
+  <a href="#cite" data-label="Citation"></a>
+</nav>
+
+<!-- ============================================================ hero -->
+<section class="hero" id="top">
+  <div class="mosaic" id="mosaic" aria-hidden="true"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-inner">
+    <p class="kicker">Under review</p>
+    <h1><span class="ac">Contact</span> <span class="ac">C</span>ompensates for <span class="ac">O</span>cclusion</h1>
+    <p class="hero-sub">Adapting Pose Trackers with Contacts</p>
+    <p class="authors">
+      <span>Irmak Guzey<sup>1,2</sup></span><span>Blake Chang<sup>1</sup></span><span>Matthew Chang<sup>2</sup></span><span>Jitendra Malik<sup>2,3</sup></span><span>Homanga Bharadhwaj<sup>2,4</sup></span>
+    </p>
+    <p class="affils"><span><sup>1</sup>NYU</span><span><sup>2</sup>Amazon FAR</span><span><sup>3</sup>UC Berkeley</span><span><sup>4</sup>Johns Hopkins University</span></p>
+    <div class="btns">
+      <a class="btn btn-primary" href="#results"><span class="pulse"></span>See results</a>
+      <span class="btn btn-disabled" title="Coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 1h5l4 4v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm4.5 1.5V6H12M5.5 9h5M5.5 11.5h5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Paper <em>soon</em></span>
+      <a class="btn" href="#video"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="3" width="13" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M6.5 6v4l3.5-2z" fill="currentColor"/></svg>Video</a>
+      <span class="btn btn-disabled" title="Coming soon"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4 1.5 8l4 4M10.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>Code <em>soon</em></span>
+      <a class="btn" href="#cite"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3h10v10H3zM5.5 6.5h5M5.5 9.5h3" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>BibTeX</a>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#tldr">Scroll<svg viewBox="0 0 24 12" aria-hidden="true"><path d="M2 2l10 8 10-8" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></a>
+</section>
+
+<!-- ============================================================ TL;DR -->
+<section class="act act--dark" id="tldr">
+  <div class="read">
+    <h2 class="reveal">TL;DR</h2>
+    <p class="lead reveal">
+      6D object pose trackers fail most often during hand–object interaction, because
+      <b>the hand that uses an object also hides it</b>. That same hand is touching the object, and
+      contact tells you where its surface has to be. <b>Contact CO.</b> fine-tunes
+      FoundationPose&nbsp;[1] to read hand–object contact as an <b>extra input channel</b>, aligned
+      with the tracker's own RGB-D crops.
+    </p>
+  </div>
+
+  <div class="wide duo reveal" id="duo">
+    <figure class="duo-cell">
+      <div class="duo-media"><video muted playsinline loop preload="auto"></video></div>
+      <figcaption><i class="sw" style="--c:var(--m-ftv)"></i>Vision-only fine-tune <span class="duo-add" data-k="ftv"></span></figcaption>
+    </figure>
+    <figure class="duo-cell duo-cell--co">
+      <div class="duo-media"><video muted playsinline loop preload="auto"></video></div>
+      <figcaption><i class="sw" style="--c:var(--m-co)"></i>Contact CO. <span class="duo-add" data-k="co"></span></figcaption>
+    </figure>
+    <p class="duo-note">
+      <span class="legend-inline"><i class="lg lg-gt"></i>ground truth <i class="lg lg-pred"></i>prediction <i class="lg lg-contact"></i>contact points</span></p>
+  </div>
+
+  <div class="wide">
+    <h3 class="sub reveal">Main contributions</h3>
+  </div>
+  <div class="wide contrib" id="contrib">
+    <article class="card card--vis reveal d1">
+      <figure class="card-media card-media--chart"><div class="chart chart--paper" id="chart-mini"></div></figure>
+      <h4><span class="card-num">1</span>Contact helps under occlusion</h4>
+      <p>Its lead over a vision-only fine-tune grows as the hand covers more of the object.</p>
+    </article>
+    <article class="card card--vis reveal d2">
+      <figure class="card-media card-media--white" id="contrib-mocap"><video muted playsinline loop preload="auto" aria-label="Hand and mug meshes from OakInk2 motion capture, with the extracted contact points in magenta."></video></figure>
+      <h4><span class="card-num">2</span>Contact comes free from mocap</h4>
+      <p>Hand vertices touching the object mesh in HOT3D, ARCTIC and OakInk2.</p>
+    </article>
+    <article class="card card--vis reveal d3">
+      <figure class="card-media" id="contrib-real"><video muted playsinline loop preload="auto" aria-label="Contact CO. tracking a case lifted by a hand in a Wuji tactile glove, recorded with a Meta Quest 3; glove contacts in magenta."></video></figure>
+      <h4><span class="card-num">3</span>Generalizes to completely out-of-distribution and real datasets</h4>
+      <p>Unseen datasets and real Wuji glove touch, with no glove data in training.</p>
+    </article>
+  </div>
+
+  <div class="wide stats">
+    <div class="stat reveal d1"><span class="stat-v">34.3%</span><span class="stat-l">ADD&lt;0.1d recall in strictly occluded windows</span><span class="stat-d">vs 17.5% vision-only fine-tune</span></div>
+    <div class="stat reveal d2"><span class="stat-v">662</span><span class="stat-l">training sequences across three mocap datasets</span><span class="stat-d">744k frames, 97% with contact</span></div>
+    <div class="stat reveal d3"><span class="stat-v">0</span><span class="stat-l">tactile sensors needed to build the training set</span><span class="stat-d">contact derived from hand + object meshes</span></div>
+  </div>
+</section>
+
+<!-- ============================================================ VIDEO OVERVIEW -->
+<section class="act act--tint" id="video">
+  <div class="read">
+    <h2 class="reveal">Video overview</h2>
+  </div>
+  <div class="wide reveal">
+    <figure class="overview-video">
+      <video controls playsinline preload="metadata" poster="assets/media/overview/poster.jpg" src="assets/media/overview/overview.mp4" aria-label="Contact CO. video overview"></video>
+    </figure>
+  </div>
+</section>
+
+<!-- ============================================================ RESULTS -->
+<section class="act act--light" id="results">
+  <div class="read">
+    <h2 class="reveal">Results on open motion-capture datasets</h2>
+    <p class="lead reveal">
+      We evaluate on held-out recordings and held-out objects from <b>HOT3D</b>, <b>ARCTIC</b> and
+      <b>OakInk2</b>. Each model starts from the ground-truth pose at the start of the window and
+      then tracks every frame. All four models get the same RGB and the same estimated depth
+      (Depth Anything&nbsp;3), and Contact CO. also gets the contact points.
+    </p>
+  </div>
+
+  <div class="wide player-wrap reveal">
+    <div class="player-bar">
+      <div class="pills" id="ds-pills" role="tablist" aria-label="Dataset"></div>
+      <div class="legend-inline legend-inline--light">
+        <i class="lg lg-gt"></i>ground truth <i class="lg lg-pred"></i>prediction <i class="lg lg-contact"></i>contact points
+      </div>
+    </div>
+    <div class="strip" id="mocap-strip" role="listbox" aria-label="Choose a clip"></div>
+
+    <div class="cmp" id="mocap-player">
+      <div class="cmp-grid"></div>
+      <div class="cmp-controls">
+        <button class="ctl-play" aria-label="Pause"><svg viewBox="0 0 16 16"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg></button>
+        <input class="ctl-scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Frame">
+        <span class="ctl-frame mono"></span>
+        <div class="ctl-speed" role="group" aria-label="Playback speed">
+          <button data-rate="0.5">0.5×</button><button data-rate="1" class="on">1×</button>
+        </div>
+      </div>
+      <div class="cmp-meta">
+        <div class="occ-meter"><span class="occ-label">Hand occlusion</span><span class="occ-track"><span class="occ-fill"></span></span><span class="occ-val mono"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------------------------------------------- numbers -->
+  <div class="read" id="numbers">
+    <h3 class="sub reveal">By the numbers</h3>
+    <p class="reveal">
+      Fine-tuning on interaction data already helps a lot. Beyond that, <b>the advantage of contact
+      grows with occlusion</b>: with little occlusion Contact CO. and the vision-only fine-tune are
+      tied, and as the hand covers more of the object the gap opens. Setting the contact input to zero
+      at test time removes the gain, so it comes from contact itself and not from extra training.
+    </p>
+  </div>
+  <div class="wide charts reveal">
+    <figure class="chart-card chart-card--ds">
+      <figcaption><b>Mean ADD per dataset <span class="dir" title="lower is better" aria-label="lower is better">↓</span></b></figcaption>
+      <div class="chart-legend" id="legend-ds"></div>
+      <div class="ds-row">
+        <div class="ds-panel"><p class="ds-title">All test frames</p><div class="chart" id="chart-ds-all"></div></div>
+        <div class="ds-panel"><p class="ds-title">Strictly occluded windows</p><div class="chart" id="chart-ds-occ"></div></div>
+      </div>
+      <details class="table-view"><summary>Table view</summary><div id="table-ds"></div></details>
+    </figure>
+  </div>
+  <div class="wide charts charts--gap reveal">
+    <div class="chart-filters">
+      <div class="seg" id="metric-seg" role="group" aria-label="Metric">
+        <button data-m="add01" class="on">ADD&lt;0.1d</button>
+        <button data-m="adds01">ADD-S&lt;0.1d</button>
+      </div>
+    </div>
+    <div class="chart-row">
+      <figure class="chart-card">
+        <figcaption><b><span class="mlab">ADD&lt;0.1d</span> <span class="dir" title="higher is better" aria-label="higher is better">↑</span> in strictly occluded windows</b></figcaption>
+        <div class="chart" id="chart-bars"></div>
+        <details class="table-view"><summary>Table view</summary><div id="table-bars"></div></details>
+      </figure>
+      <figure class="chart-card">
+        <figcaption><b><span class="mlab">ADD&lt;0.1d</span> <span class="dir" title="higher is better" aria-label="higher is better">↑</span> vs. hand occlusion</b></figcaption>
+        <div class="chart-legend" id="legend-lines"></div>
+        <div class="chart" id="chart-lines"></div>
+        <details class="table-view"><summary>Table view</summary><div id="table-lines"></div></details>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ WUJI -->
+<section class="act act--dark" id="wuji">
+  <div class="read">
+    <h2 class="reveal">Real touch: Wuji gloves + Quest&nbsp;3</h2>
+    <p class="lead reveal">
+      Mocap gives us contact for free, but does a model trained on it work with a <b>real tactile
+      sensor</b>? We collected a new in-the-wild dataset of <b>40 recordings of 35 everyday
+      objects</b>, including a split where the hand deliberately covers the object. The model never sees glove data
+      during training.
+    </p>
+  </div>
+
+  <figure class="wide setup reveal">
+    <img src="assets/media/img/wild_setup.jpg" alt="Collector wearing a Meta Quest 3 headset, a backpack computer and Wuji tactile gloves, manipulating a drill on a table. Insets show the 3D-printed mount that calibrates gloves to headset, and a tactile heatmap from the glove." loading="lazy">
+  </figure>
+
+  <div class="wide steps">
+    <div class="step reveal d1"><span class="step-n mono">01</span><h4>Scan</h4><p>Each recording opens with a ~20&nbsp;s walk-around of the still object. Mask propagation plus multi-view reconstruction gives its metric mesh.</p></div>
+    <div class="step reveal d2"><span class="step-n mono">02</span><h4>Demo</h4><p>The headset records stereo passthrough RGB (1280×960, ~18&nbsp;Hz) and its own pose. Metric depth comes from the rectified stereo pair.</p></div>
+    <div class="step reveal d3"><span class="step-n mono">03</span><h4>Touch → contact</h4><p>Each glove streams a 21-joint skeleton and a taxel grid at 120&nbsp;Hz. A fitted MANO hand places the taxels in 3D, and any taxel above a force threshold becomes a contact point.</p></div>
+  </div>
+
+  <div class="wide player-wrap player-wrap--dark reveal">
+    <div class="player-bar">
+      <p class="player-title">Tracking with glove contacts</p>
+      <div class="legend-inline"><i class="lg lg-pred"></i>prediction <i class="lg lg-contact"></i>glove contacts</div>
+    </div>
+    <div class="strip strip--dark" id="wild-strip" role="listbox" aria-label="Choose a recording"></div>
+    <div class="cmp cmp--dark" id="wild-player">
+      <div class="cmp-grid"></div>
+      <details class="cmp-more">
+        <summary><span>See other comparisons</span><small>FT-Vision · CO. off</small></summary>
+        <div class="cmp-grid cmp-more-grid"></div>
+      </details>
+      <div class="cmp-controls">
+        <button class="ctl-play" aria-label="Pause"><svg viewBox="0 0 16 16"><path class="i-pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="i-play" d="M4 2.5v11l9-5.5z"/></svg></button>
+        <input class="ctl-scrub" type="range" min="0" max="1" value="0" step="1" aria-label="Frame">
+        <span class="ctl-frame mono"></span>
+        <div class="ctl-speed" role="group" aria-label="Playback speed">
+          <button data-rate="0.5">0.5×</button><button data-rate="1" class="on">1×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ METHOD -->
+<section class="act act--tint" id="method">
+  <div class="read">
+    <h2 class="reveal">Method</h2>
+    <p class="lead reveal">
+      Contact CO. keeps FoundationPose's render-and-compare refiner and teaches it one new thing: a
+      per-pixel <b>contact map</b> that says how close each crop pixel is to the hand's contact
+      points. Every new weight starts at zero, so at step&nbsp;0 the model <i>is</i> pretrained
+      FoundationPose.
+    </p>
+  </div>
+
+  <!-- step 1: contact from mocap -->
+  <div class="read">
+    <div class="mhead reveal"><span class="mnum">1</span><div><p class="mkick">Data</p><h3>Contact from motion capture</h3></div></div>
+    <p class="reveal">
+      Multi-camera mocap datasets give accurate MANO hands and object poses, even when the egocentric
+      view we track is occluded. For each frame we compute the signed distance of every hand vertex to
+      the object surface and keep the ones in a thin band around it:
+    </p>
+    <div class="eq reveal">\[ \mathcal{C}_t=\big\{\mathbf{v} : -15\,\text{mm} < \mathrm{sd}_\mathcal{M}(\mathbf{v}) < 5\,\text{mm}\big\} \]</div>
+    <p class="reveal">That gives up to 64 contact points per object and frame (the magenta dots in every
+      clip on this page), with no tactile sensor involved.</p>
+  </div>
+  <figure class="wide extract reveal" id="extract">
+    <video muted playsinline loop preload="auto" aria-label="An OakInk2 hand grasping a mug: the recording with its contact points in magenta, then the same moment as hand and object meshes, with the contacts where the meshes meet."></video>
+  </figure>
+
+  <!-- step 2: contact map -->
+  <div class="read">
+    <div class="mhead reveal"><span class="mnum">2</span><div><p class="mkick">Representation</p><h3>The contact channel&nbsp;\(\kappa\)</h3></div></div>
+    <p class="reveal">
+      FoundationPose compares two 160×160 crops around the object: a <b>rendering</b> at the pose
+      hypothesis (branch A) and the <b>observed</b> image (branch B). Each crop holds RGB plus an XYZ map of
+      3D points normalized by the hypothesis, \(\bar{\mathbf{x}}=(\mathbf{x}-\mathbf{t}_A)/r\). We
+      normalize the contact points the same way and add a seventh channel:
+    </p>
+    <div class="eq reveal">\[ \kappa(u,v)=m(u,v)\,\exp\!\Big(-\tfrac{1}{\tau}\,\min_{i}\,\big\|\bar{\mathbf{x}}(u,v)-\bar{\mathbf{c}}_i\big\|\Big),\qquad \tau=0.25 \]</div>
+    <p class="reveal">
+      \(\kappa_A\) lights up where the <i>hypothesized</i> surface passes near a contact, which tells the
+      network whether the pose agrees with the touch. \(\kappa_B\) marks where contact happens in the
+      <i>observed</i> image. With no contact, \(\kappa\equiv0\).
+    </p>
+  </div>
+
+  <div class="wide kappa reveal" id="kappa">
+    <div class="player-bar">
+      <div class="pills" id="kappa-pills" role="tablist" aria-label="Example"></div>
+      <div class="legend-inline legend-inline--light"><i class="lg lg-gt"></i>ground truth <i class="lg lg-hyp"></i>hypothesis T<sub>A</sub> <i class="lg lg-contact"></i>contacts</div>
+    </div>
+    <div class="kappa-body">
+      <figure class="kappa-ctx"><video muted playsinline loop preload="auto" data-s="context"></video><figcaption>Input frame</figcaption></figure>
+      <div class="kappa-grid">
+        <span></span><span class="kh">RGB</span><span class="kh">XYZ</span><span class="kh kh-c">contact&nbsp;\(\kappa\)</span>
+        <span class="kr"><b>A</b>rendered</span>
+        <video muted playsinline loop preload="auto" data-s="a_rgb"></video>
+        <video muted playsinline loop preload="auto" data-s="a_xyz"></video>
+        <video muted playsinline loop preload="auto" data-s="a_k" class="kv-c"></video>
+        <span class="kr"><b>B</b>observed</span>
+        <video muted playsinline loop preload="auto" data-s="b_rgb"></video>
+        <video muted playsinline loop preload="auto" data-s="b_xyz"></video>
+        <video muted playsinline loop preload="auto" data-s="b_k" class="kv-c"></video>
+      </div>
+    </div>
+  </div>
+
+  <!-- step 3: architecture -->
+  <div class="read">
+    <div class="mhead reveal"><span class="mnum">3</span><div><p class="mkick">Architecture</p><h3>Adding the channel to the refiner</h3></div></div>
+    <p class="reveal">
+      Toggle between pretrained FoundationPose and Contact CO., and click any block for details.
+      The contact pathway, shown in pink, is the only addition.
+    </p>
+  </div>
+  <div class="wide arch reveal" id="arch">
+    <div class="arch-top">
+      <div class="seg seg--arch" role="group" aria-label="Architecture">
+        <button data-mode="fp">FoundationPose</button>
+        <button data-mode="co" class="on">+ Contact CO.</button>
+      </div>
+    </div>
+    <div class="arch-stage">
+      <svg class="arch-svg" viewBox="0 0 1100 470" role="img" aria-label="Refiner architecture diagram">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#8a7d70"/></marker>
+          <marker id="ahc" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c0508a"/></marker>
+        </defs>
+
+        <!-- edges -->
+        <g class="edges">
+          <path d="M262 112 H318" marker-end="url(#ah)"/>
+          <path d="M262 328 H318" marker-end="url(#ah)"/>
+          <path d="M488 112 H520 V196 H548" marker-end="url(#ah)"/>
+          <path d="M488 328 H520 V244 H548" marker-end="url(#ah)"/>
+          <path d="M708 220 H748" marker-end="url(#ah)"/>
+          <path d="M908 220 H946" marker-end="url(#ah)"/>
+        </g>
+        <g class="edges edges--c c-only">
+          <path d="M214 204 V190" marker-end="url(#ahc)"/>
+          <path d="M214 238 V252" marker-end="url(#ahc)"/>
+          <path class="dash" d="M1019 264 V366" marker-end="url(#ahc)"/>
+        </g>
+
+        <!-- crop A -->
+        <g class="node" data-k="cropA" tabindex="0">
+          <rect class="nbox nbox--in" x="12" y="40" width="250" height="146" rx="12"/>
+          <text class="nlab" x="28" y="64"><tspan class="nb">A</tspan> rendered at T<tspan dy="4" font-size="10">A</tspan></text>
+          <image class="ncrop" x="28" y="76" width="68" height="68" data-crop="a_rgb"/>
+          <image class="ncrop" x="104" y="76" width="68" height="68" data-crop="a_xyz"/>
+          <g class="c-only"><image class="ncrop ncrop--c" x="180" y="76" width="68" height="68" data-crop="a_k"/></g>
+          <text class="ntiny" x="62" y="164" text-anchor="middle">RGB</text>
+          <text class="ntiny" x="138" y="164" text-anchor="middle">XYZ</text>
+          <text class="ntiny ntiny--c c-only" x="214" y="164" text-anchor="middle">κA</text>
+        </g>
+        <!-- crop B -->
+        <g class="node" data-k="cropB" tabindex="0">
+          <rect class="nbox nbox--in" x="12" y="256" width="250" height="146" rx="12"/>
+          <text class="nlab" x="28" y="280"><tspan class="nb">B</tspan> observed</text>
+          <image class="ncrop" x="28" y="292" width="68" height="68" data-crop="b_rgb"/>
+          <image class="ncrop" x="104" y="292" width="68" height="68" data-crop="b_xyz"/>
+          <g class="c-only"><image class="ncrop ncrop--c" x="180" y="292" width="68" height="68" data-crop="b_k"/></g>
+          <text class="ntiny" x="62" y="380" text-anchor="middle">RGB</text>
+          <text class="ntiny" x="138" y="380" text-anchor="middle">XYZ</text>
+          <text class="ntiny ntiny--c c-only" x="214" y="380" text-anchor="middle">κB</text>
+        </g>
+
+        <!-- encoders -->
+        <g class="node" data-k="enc" tabindex="0">
+          <rect class="nbox nbox--t" x="322" y="72" width="166" height="80" rx="12"/>
+          <text class="ntitle" x="405" y="106" text-anchor="middle">E<tspan class="nsubs" dy="5">A</tspan></text>
+          <text class="nsub fp-only" x="405" y="132" text-anchor="middle">conv1 · 6 ch</text><text class="nsub c-only" x="405" y="132" text-anchor="middle">conv1 · 6 <tspan class="nsub--c">+ 1</tspan> ch</text>
+        </g>
+        <g class="node" data-k="enc" tabindex="0">
+          <rect class="nbox nbox--t" x="322" y="288" width="166" height="80" rx="12"/>
+          <text class="ntitle" x="405" y="322" text-anchor="middle">E<tspan class="nsubs" dy="5">A</tspan></text>
+          <text class="nsub fp-only" x="405" y="348" text-anchor="middle">conv1 · 6 ch</text><text class="nsub c-only" x="405" y="348" text-anchor="middle">conv1 · 6 <tspan class="nsub--c">+ 1</tspan> ch</text>
+        </g>
+        <text class="nshare" x="405" y="226" text-anchor="middle">shared weights</text>
+        <path class="share-link" d="M405 156 V204 M405 236 V284"/>
+
+        <!-- fusion -->
+        <g class="node" data-k="fuse" tabindex="0">
+          <rect class="nbox nbox--t" x="552" y="176" width="156" height="88" rx="12"/>
+          <text class="ntitle" x="630" y="214" text-anchor="middle">E<tspan class="nsubs" dy="5">AB</tspan></text>
+          <text class="nsub" x="630" y="240" text-anchor="middle">fusion CNN</text>
+        </g>
+        <!-- heads -->
+        <g class="node" data-k="heads" tabindex="0">
+          <rect class="nbox nbox--t" x="752" y="176" width="156" height="88" rx="12"/>
+          <text class="ntitle" x="830" y="214" text-anchor="middle">heads</text>
+          <text class="nsub" x="830" y="240" text-anchor="middle">transformer ×2</text>
+        </g>
+        <!-- output -->
+        <g class="node" data-k="out" tabindex="0">
+          <rect class="nbox nbox--out" x="950" y="176" width="138" height="88" rx="12"/>
+          <text class="ntitle ntitle--out" x="1019" y="214" text-anchor="middle">Δt, ΔR</text>
+          <text class="nsub" x="1019" y="240" text-anchor="middle">pose update</text>
+        </g>
+
+        <!-- contact source -->
+        <g class="node c-only" data-k="contacts" tabindex="0">
+          <rect class="nbox nbox--c" x="146" y="204" width="136" height="34" rx="17"/>
+          <text class="nlab nlab--c" x="214" y="226" text-anchor="middle">contacts 𝒞<tspan class="nsubs" dy="4">t</tspan></text>
+        </g>
+        <!-- contact loss (training only) -->
+        <g class="node c-only" data-k="loss" tabindex="0">
+          <rect class="nbox nbox--c" x="900" y="370" width="188" height="62" rx="12"/>
+          <text class="nlab nlab--c" x="994" y="396" text-anchor="middle">L<tspan class="nsubs" dy="4">contact</tspan></text>
+          <text class="nsub" x="994" y="418" text-anchor="middle">training only</text>
+        </g>
+      </svg>
+      <aside class="arch-card" id="arch-card" aria-live="polite"></aside>
+    </div>
+  </div>
+
+  <!-- step 4: training -->
+  <div class="read">
+    <div class="mhead reveal"><span class="mnum">4</span><div><p class="mkick">Training</p><h3>Train with contact, and without it</h3></div></div>
+  </div>
+  <div class="wide train">
+    <article class="tcard reveal d1">
+      <h4>Contact loss</h4>
+      <div class="eq eq--sm">\[ \mathcal{L}=\mathcal{L}_\text{pose}+\lambda\,\frac{1}{|\mathcal{C}|}\sum_{\mathbf{c}\in\mathcal{C}} d_\mathcal{M}\big(\hat{\mathbf{T}}^{-1}\mathbf{c}\big) \]</div>
+      <p>We keep FoundationPose's pose loss and pull the contact points onto the object surface at the
+        predicted pose, through a precomputed distance field (\(\lambda=1\)).</p>
+    </article>
+    <article class="tcard reveal d2">
+      <h4>Contact dropout</h4>
+      <div class="tbig">40%</div>
+      <p>On 40% of training samples \(\kappa\) is zeroed in both branches and the contact loss is
+        skipped. The model has to keep working bare-handed.</p>
+    </article>
+    <article class="tcard reveal d3">
+      <h4>Contact augmentation</h4>
+      <p>Glove or estimated contacts are noisy. For the real-world model we jitter points, shift the
+        contact patch, drop up to half the points, and add spurious clusters off the surface. The
+        augmentation touches only the input; the loss still uses the clean contacts.</p>
+    </article>
+  </div>
+
+  <!-- dropdowns -->
+  <div class="read drops">
+    <details class="drop reveal">
+      <summary><span class="drop-k">Background</span>How FoundationPose works</summary>
+      <div class="drop-body">
+        <p>FoundationPose [1] is a model-based 6D pose estimator and tracker. Pretrained on large-scale
+          synthetic data, it works zero-shot on novel objects given their mesh. It has two networks.</p>
+        <ol class="fp-steps">
+          <li><b>Render and compare.</b> Given a pose hypothesis \(\mathbf{T}_A=(\mathbf{R}_A,\mathbf{t}_A)\),
+            FP renders the mesh at that pose and crops a 160×160 window around the projected object from
+            both the rendering (A) and the observed RGB-D frame (B). Each crop has 6 channels: RGB plus an
+            XYZ map normalized by the hypothesis and the object radius \(r=d/2\).</li>
+          <li><b>Refiner.</b> A shared CNN \(E_A\) encodes both crops. A second CNN \(E_{AB}\) fuses them,
+            and two transformer heads predict \(\Delta\mathbf{t}\) and \(\Delta\mathbf{R}\):
+            \(\mathbf{t}=\mathbf{t}_A+r\,\Delta\mathbf{t}\), \(\mathbf{R}=\Delta\mathbf{R}\,\mathbf{R}_A\).</li>
+          <li><b>Tracking.</b> In video, the previous frame's estimate is the hypothesis for the next frame,
+            and the refiner corrects it, frame after frame.</li>
+          <li><b>Registration.</b> With no initial pose, FP samples many rotation hypotheses, refines each
+            one, and a second network, the <b>scorer</b>, picks the best. Contact CO. adds the contact
+            channel to the scorer too and penalizes candidates whose surface misses the contacts.</li>
+        </ol>
+        <p>The weak spot is step 2 under occlusion: when the hand covers the object, crop B carries little
+          object evidence and the refiner drifts. Contact puts the missing 3D constraint back in exactly those frames.</p>
+      </div>
+    </details>
+    <details class="drop reveal">
+      <summary><span class="drop-k">Ablation</span>Three ways to inject contact</summary>
+      <div class="drop-body">
+        <a href="assets/media/img/architectures.png" target="_blank" rel="noopener" title="Open full size"><img src="assets/media/img/architectures.png" alt="Three refiner variants: FT-Full fine-tunes everything with a 7th input channel; FT-Ch freezes FoundationPose and trains only the contact slice plus LoRA on the heads; FT-Sep adds a separate zero-initialized contact encoder plus LoRA." loading="lazy"></a>
+        <table class="mini">
+          <thead><tr><th>Variant</th><th>What trains</th><th class="num">Params</th></tr></thead>
+          <tbody>
+            <tr><td><b>FT-Full</b> (default)</td><td>7th input channel, everything fine-tuned</td><td class="num">16.8M</td></tr>
+            <tr><td><b>FT-Ch</b></td><td>contact slice of conv1 + rank-8 LoRA on heads</td><td class="num">93k (0.55%)</td></tr>
+            <tr><td><b>FT-Sep</b></td><td>separate contact encoder + LoRA, features added to frozen \(E_A\)</td><td class="num">205k (1.2%)</td></tr>
+          </tbody>
+        </table>
+        <p>All three start out identical to the pretrained refiner. All three use contact: even FT-Ch, with its
+          visual trunk frozen, roughly doubles its accuracy with contact. FT-Full leads in-domain because
+          it can also adapt to the target imagery and estimated depth. On unseen datasets the three are
+          close, and FT-Sep transfers best to OakInk2.</p>
+      </div>
+    </details>
+  </div>
+</section>
+
+<!-- ============================================================ CITATION -->
+<section class="act act--light" id="cite">
+  <div class="read">
+    <h2 class="reveal">Citation</h2>
+    <div class="bib reveal">
+      <button class="bib-copy" id="bib-copy">Copy</button>
+<pre id="bibtex">@misc{guzey2026contactco,
+  title  = {Contact Compensates for Occlusion: Adapting Pose Trackers with Contacts},
+  author = {Guzey, Irmak and Chang, Blake and Chang, Matthew and Malik, Jitendra and Bharadhwaj, Homanga},
+  year   = {2026},
+  note   = {Under review}
+}</pre>
+    </div>
+
+    <h3 class="sub">References &amp; credits</h3>
+    <ol class="refs">
+      <li>B. Wen, W. Yang, J. Kautz, S. Birchfield. <i>FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects.</i> CVPR 2024.</li>
+      <li>P. Banerjee et al. <i>HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos.</i> CVPR 2025.</li>
+      <li>Z. Fan et al. <i>ARCTIC: A Dataset for Dexterous Bimanual Hand-Object Manipulation.</i> CVPR 2023.</li>
+      <li>X. Zhan et al. <i>OakInk2: A Dataset of Bimanual Hands-Object Manipulation in Complex Task Completion.</i> CVPR 2024.</li>
+      <li>H. Lin et al. <i>Depth Anything 3: Recovering the Visual Space from Any Views.</i> 2025.</li>
+      <li>J. Romero, D. Tzionas, M. J. Black. <i>Embodied Hands: Modeling and Capturing Hands and Bodies Together (MANO).</i> SIGGRAPH Asia 2017.</li>
+    </ol>
+    <p class="fine credits">
+      Dataset frames are shown with our pose and contact overlays drawn on top. OakInk2 frames are
+      adapted from OakInk2 by Zhan et al., licensed under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. HOT3D frames are used
+      under the HOT3D dataset license. ARCTIC is used for training and evaluation only; no ARCTIC
+      imagery is shown.
+    </p>
+  </div>
+</section>
+
+<footer class="foot">
+  <p>Contact CO. · Website template inspired by the MMBench2 project page.</p>
+</footer>
+
+
+
+
+
+
+
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
-<script>
-(() => {
-  "use strict";
-  const META = {"v":1,"salt":"mRMmIJIuD1VHSGr7nSftEA==","iter":600000};
-  const SKEY = "co-site-key:" + META.salt;
-  const te = new TextEncoder();
-  const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
-  const b64 = (u) => btoa(String.fromCharCode(...u));
-  const gate = document.getElementById("gate"), err = document.getElementById("err");
-
-  async function deriveKey(pw) {
-    const base = await crypto.subtle.importKey("raw", te.encode(pw), "PBKDF2", false, ["deriveBits"]);
-    const master = await crypto.subtle.deriveBits({ name: "PBKDF2", hash: "SHA-256", salt: unb64(META.salt), iterations: META.iter }, base, 256);
-    const h = await crypto.subtle.importKey("raw", master, { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
-    return new Uint8Array(await crypto.subtle.sign("HMAC", h, te.encode("enc")));
-  }
-  async function open(key, name) {
-    const r = await fetch("enc/" + name + ".bin");
-    if (!r.ok) throw Object.assign(new Error("HTTP " + r.status), { net: true });
-    const buf = new Uint8Array(await r.arrayBuffer());
-    return crypto.subtle.decrypt({ name: "AES-GCM", iv: buf.subarray(0, 12), additionalData: te.encode(name) }, key, buf.subarray(12));
-  }
-  const katexReady = () => new Promise((res) => {
-    const t0 = Date.now();
-    (function poll() { if (window.renderMathInElement || Date.now() - t0 > 5000) res(); else setTimeout(poll, 50); })();
-  });
-
-  async function unlock(raw, store) {
-    const key = await crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["decrypt"]);
-    const page = JSON.parse(new TextDecoder().decode(await open(key, "page")));
-    if (store) store.setItem(SKEY, b64(raw));
-    const cache = new Map();
-    window.CO_ASSET = (p, useCache) => {
-      const m = page.map[p];
-      if (!m) return Promise.resolve(p);
-      if (useCache && cache.has(p)) return cache.get(p);
-      const pr = open(key, m[0]).then((pt) => URL.createObjectURL(new Blob([pt], { type: m[1] })));
-      if (useCache) cache.set(p, pr);
-      return pr;
-    };
-    await katexReady();
-    document.title = page.title;
-    const st = document.createElement("style"); st.textContent = page.css; document.head.appendChild(st);
-    document.body.innerHTML = page.html;
-    for (const a of ["src", "href", "poster"]) {
-      document.querySelectorAll("[data-e" + a + "]").forEach((el) => {
-        window.CO_ASSET(el.getAttribute("data-e" + a), true).then((u) => el.setAttribute(a, u));
-      });
-    }
-    for (const code of page.js) { const s = document.createElement("script"); s.textContent = code; document.body.appendChild(s); }
-    if (location.hash) { const t = document.getElementById(location.hash.slice(1)); if (t) setTimeout(() => t.scrollIntoView(), 50); }
-  }
-
-  function showGate(msg) { gate.classList.remove("hidden"); err.textContent = msg || ""; document.getElementById("pw").focus(); }
-  gate.querySelector("form").addEventListener("submit", async (e) => {
-    e.preventDefault();
-    const btn = gate.querySelector("button"); btn.disabled = true; err.textContent = "";
-    try {
-      const raw = await deriveKey(document.getElementById("pw").value);
-      await unlock(raw, document.getElementById("remember").checked ? localStorage : sessionStorage);
-    } catch (x) {
-      btn.disabled = false;
-      showGate(x && x.net ? "Couldn't load the page (" + x.message + ")." : "Incorrect password.");
-    }
-  });
-
-  const saved = sessionStorage.getItem(SKEY) || localStorage.getItem(SKEY);
-  if (saved) unlock(unb64(saved), null).catch(() => { sessionStorage.removeItem(SKEY); localStorage.removeItem(SKEY); showGate(); });
-  else showGate();
-})();
-</script>
+<script src="assets/media.js"></script>
+<script src="assets/charts.js"></script>
+<script src="assets/main.js"></script>
 </body>
 </html>
