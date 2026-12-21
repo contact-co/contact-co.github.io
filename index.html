@@ -35,6 +35,7 @@
   <a href="#wuji" data-label="Real touch"></a>
   <a href="#method" data-label="Method"></a>
   <a href="#cite" data-label="Citation"></a>
+  <a href="#acknowledgment" data-label="Acknowledgment"></a>
 </nav>
 
 <!-- ============================================================ hero -->
@@ -67,7 +68,7 @@
       6D object pose trackers fail most often during hand–object interaction, because
       <b>the hand that uses an object also hides it</b>. That same hand is touching the object, and
       contact tells you where its surface has to be. <b>Contact CO.</b> fine-tunes
-      FoundationPose&nbsp;[1] to read hand–object contact as an <b>extra input channel</b>, aligned
+      FoundationPose to read hand–object contact as an <b>extra input channel</b>, aligned
       with the tracker's own RGB-D crops.
     </p>
   </div>
@@ -120,7 +121,7 @@
   </div>
   <div class="wide reveal">
     <figure class="overview-video">
-      <video controls playsinline preload="metadata" poster="assets/media/overview/poster.jpg?v=final" src="assets/media/overview/overview.mp4?v=final" aria-label="Contact CO. video overview"></video>
+      <video controls playsinline preload="metadata" poster="assets/media/overview/poster.jpg?v=final2" src="assets/media/overview/overview.mp4?v=final2" aria-label="Contact CO. video overview"></video>
     </figure>
   </div>
 </section>
@@ -457,7 +458,7 @@
     <details class="drop reveal">
       <summary><span class="drop-k">Background</span>How FoundationPose works</summary>
       <div class="drop-body">
-        <p>FoundationPose [1] is a model-based 6D pose estimator and tracker. Pretrained on large-scale
+        <p>FoundationPose is a model-based 6D pose estimator and tracker. Pretrained on large-scale
           synthetic data, it works zero-shot on novel objects given their mesh. It has two networks.</p>
         <ol class="fp-steps">
           <li><b>Render and compare.</b> Given a pose hypothesis \(\mathbf{T}_A=(\mathbf{R}_A,\mathbf{t}_A)\),
@@ -510,22 +511,20 @@
   year   = {2026}
 }</pre>
     </div>
+  </div>
+</section>
 
-    <h3 class="sub">References &amp; credits</h3>
-    <ol class="refs">
-      <li>B. Wen, W. Yang, J. Kautz, S. Birchfield. <i>FoundationPose: Unified 6D Pose Estimation and Tracking of Novel Objects.</i> CVPR 2024.</li>
-      <li>P. Banerjee et al. <i>HOT3D: Hand and Object Tracking in 3D from Egocentric Multi-View Videos.</i> CVPR 2025.</li>
-      <li>Z. Fan et al. <i>ARCTIC: A Dataset for Dexterous Bimanual Hand-Object Manipulation.</i> CVPR 2023.</li>
-      <li>X. Zhan et al. <i>OakInk2: A Dataset of Bimanual Hands-Object Manipulation in Complex Task Completion.</i> CVPR 2024.</li>
-      <li>H. Lin et al. <i>Depth Anything 3: Recovering the Visual Space from Any Views.</i> 2025.</li>
-      <li>J. Romero, D. Tzionas, M. J. Black. <i>Embodied Hands: Modeling and Capturing Hands and Bodies Together (MANO).</i> SIGGRAPH Asia 2017.</li>
-    </ol>
-    <p class="fine credits">
-      Dataset frames are shown with our pose and contact overlays drawn on top. OakInk2 frames are
-      adapted from OakInk2 by Zhan et al., licensed under
-      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. HOT3D frames are used
-      under the HOT3D dataset license. ARCTIC is used for training and evaluation only; no ARCTIC
-      imagery is shown.
+<!-- ============================================================ ACKNOWLEDGMENT -->
+<section class="act act--tint" id="acknowledgment">
+  <div class="read">
+    <h2 class="reveal">Acknowledgment</h2>
+    <p class="reveal">
+      We thank the authors of FoundationPose (Wen et al.), Depth Anything 3 (Lin et al.), MANO
+      (Romero et al.), HOT3D (Banerjee et al.), OakInk2 (Zhan et al.) and ARCTIC (Fan et al.) for
+      making their models and datasets available. HOT3D and OakInk2 frames on this page and in the
+      video are shown with our overlays added; OakInk2 frames are used and adapted under
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>, and HOT3D frames
+      under the HOT3D dataset license.
     </p>
   </div>
 </section>

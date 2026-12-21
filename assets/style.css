@@ -543,9 +543,6 @@ button { font: inherit; color: inherit; cursor: pointer; }
   position: absolute; top: 12px; right: 12px; padding: 5px 12px; border-radius: 8px; font-size: 0.78rem; font-weight: 600;
   border: 1px solid var(--dark-line); background: var(--dark-card); color: var(--dark-ink);
 }
-.refs { padding-left: 1.3em; font-size: 0.9rem; color: var(--ink-2); }
-.refs li { margin-bottom: .35em; }
-.credits a { color: var(--ink-2); }
 /* ------------------------------------------------------------------ small screens */
 .table-view > div { overflow-x: auto; }
 @media (max-width: 760px) {
